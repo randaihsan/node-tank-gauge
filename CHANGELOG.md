@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Vue 3 component at `node-tank-gauge/vue`.
+- Svelte action at `node-tank-gauge/svelte`.
+- `<tank-gauge>` custom element at `node-tank-gauge/element`, usable from Angular and plain HTML.
+
 ## 1.0.0
 
 First public release.

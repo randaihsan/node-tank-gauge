@@ -64,6 +64,37 @@ for (const [format, extension] of [['esm', 'js'], ['cjs', 'cjs']]) {
     });
 }
 
+for (const [format, extension] of [['esm', 'js'], ['cjs', 'cjs']]) {
+    await build({
+        ...common,
+        entryPoints: [src('vue/index.js')],
+        outfile: out(`vue.${extension}`),
+        format,
+        external: ['vue'],
+        plugins: [sharedCore(extension)],
+    });
+}
+
+for (const name of ['svelte', 'element']) {
+    for (const [format, extension] of [['esm', 'js'], ['cjs', 'cjs']]) {
+        await build({
+            ...common,
+            entryPoints: [src(`${name}/index.js`)],
+            outfile: out(`${name}.${extension}`),
+            format,
+            plugins: [sharedCore(extension)],
+        });
+    }
+}
+await build({
+    ...common,
+    entryPoints: [src('element/index.js')],
+    outfile: out('tank-gauge-element.min.js'),
+    format: 'iife',
+    minify: true,
+    plugins: [cssText],
+});
+
 const browserBundle = readFileSync(out('tank-gauge.min.js'), 'utf8');
 for (const [format, extension] of [['esm', 'js'], ['cjs', 'cjs']]) {
     await build({

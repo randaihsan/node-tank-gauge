@@ -4,6 +4,10 @@ import { flushSync } from 'react-dom';
 import TankGauge, { ProTankMeter, STYLE_ELEMENT_ID } from '../../dist/index.js';
 import { TankGauge as ReactGauge } from '../../dist/react.js';
 import { TankGauge as NativeGauge } from '../../dist/react-native.js';
+import { createApp, h, nextTick, reactive, ref as vueRef } from 'vue';
+import { TankGauge as VueGauge } from '../../dist/vue.js';
+import { tankGauge } from '../../dist/svelte.js';
+import { TankGaugeElement } from '../../dist/element.js';
 
 const results = [];
 const check = (name, condition, detail = '') => results.push(`${condition ? 'PASS' : 'FAIL'} ${name}${condition ? '' : ` ${detail}`}`);
@@ -115,8 +119,85 @@ async function reactNative() {
     flushSync(() => root.unmount());
 }
 
+async function vue() {
+    const container = host('vue');
+    const state = reactive({ value: 50, show: true });
+    const handle = vueRef(null);
+    const seen = { updates: 0, alarms: [], clicks: 0 };
+    const app = createApp({
+        render: () => (state.show ? h(VueGauge, {
+            ref: handle, class: 'from-parent', maxCapacity: 200, alarmSound: false, hAlarmValue: 150, theme: '2d', value: state.value,
+            onUpdate: () => { seen.updates += 1; }, onAlarmChange: (event) => seen.alarms.push(event.active), onClick: () => { seen.clicks += 1; },
+        }) : null),
+    });
+    app.mount(container);
+    await nextTick();
+    check('vue: one widget', container.querySelectorAll('.tank-widget-container').length === 1);
+    check('vue: initial value', container.querySelector('.pct-display').textContent === '25.0%');
+    check('vue: initial update is emitted', seen.updates === 1, String(seen.updates));
+    check('vue: unset boolean props keep the defaults', !!container.querySelector('.tank-card') || handle.value.instance.cfg.showCard === true);
+    check('vue: class falls through to the host', container.firstElementChild.classList.contains('from-parent'));
+    state.value = 160;
+    await nextTick();
+    check('vue: prop change updates the gauge', container.querySelector('.pct-display').textContent === '80.0%');
+    check('vue: alarm-change', seen.alarms.length === 1 && seen.alarms[0] === true, JSON.stringify(seen.alarms));
+    check('vue: exposed handle', handle.value.getState().percentage === 80 && handle.value.instance instanceof TankGauge);
+    container.querySelector('.tank-widget-container').click();
+    check('vue: click', seen.clicks === 1, String(seen.clicks));
+    state.show = false;
+    await nextTick();
+    check('vue: unmount cleans up', container.querySelectorAll('.tank-widget-container').length === 0);
+    app.unmount();
+}
+
+async function svelte() {
+    const node = host('svelte');
+    const seen = [];
+    node.addEventListener('alarmchange', (event) => seen.push(event.detail.active));
+    const action = tankGauge(node, { maxCapacity: 400, value: 100, alarmSound: false, hAlarmValue: 300 });
+    check('svelte: action renders', node.querySelector('.pct-display').textContent === '25.0%');
+    action.update({ maxCapacity: 400, value: 320, alarmSound: false, hAlarmValue: 300 });
+    check('svelte: update applies the new parameter', node.querySelector('.pct-display').textContent === '80.0%');
+    check('svelte: events are dispatched on the node', seen.length === 1 && seen[0] === true, JSON.stringify(seen));
+    action.destroy();
+    check('svelte: destroy cleans up', node.querySelectorAll('.tank-widget-container').length === 0);
+}
+
+async function element() {
+    const container = host('element');
+    const seen = { updates: [], alarms: [] };
+    container.addEventListener('update', (event) => seen.updates.push(event.detail.percentage));
+    container.addEventListener('alarmchange', (event) => seen.alarms.push(event.detail.active));
+    container.innerHTML = '<tank-gauge title="5000" max-capacity="1000" value="250" theme="cylinder" alarm-sound="false" show-level-value hh-alarm-value="900" history="[1,2,3]"></tank-gauge>';
+    const el = container.querySelector('tank-gauge');
+    await wait(10);
+    check('element: registered and rendered', el instanceof TankGaugeElement && el.querySelector('.pct-display').textContent === '25.0%');
+    check('element: attributes are typed', el.instance.cfg.maxCapacity === 1000 && el.instance.cfg.title === '5000' && el.instance.cfg.alarmSound === false && el.instance.cfg.showLevelValue === true && el.instance.cfg.history.length === 3, JSON.stringify([el.instance.cfg.maxCapacity, el.instance.cfg.title, el.instance.cfg.alarmSound, el.instance.cfg.showLevelValue]));
+    check('element: theme attribute', el.querySelector('.tank-widget-container').classList.contains('theme-cylinder'));
+    check('element: initial update event bubbles', seen.updates[0] === 25, JSON.stringify(seen.updates));
+    el.setAttribute('value', '950');
+    await wait(10);
+    check('element: attribute change updates the gauge', el.querySelector('.pct-display').textContent === '95.0%');
+    check('element: alarmchange event', seen.alarms.length === 1 && seen.alarms[0] === true, JSON.stringify(seen.alarms));
+    el.value = 500;
+    el.extraData = [{ label: 'Temp', value: '30' }];
+    el.showExtraInfo = true;
+    await wait(10);
+    check('element: properties update the gauge', el.querySelector('.pct-display').textContent === '50.0%' && el.querySelector('.extra-info-val').textContent === '30');
+    check('element: getState', el.getState().percentage === 50);
+    const late = document.createElement('tank-gauge');
+    late.maxCapacity = 100;
+    late.value = 40;
+    late.alarmSound = false;
+    container.appendChild(late);
+    await wait(10);
+    check('element: created from script with properties', late.querySelector('.pct-display').textContent === '40.0%');
+    el.remove();
+    check('element: removal destroys the gauge', el.instance === null);
+}
+
 (async () => {
-    for (const suite of [core, react, reactNative]) {
+    for (const suite of [core, react, reactNative, vue, svelte, element]) {
         try { await suite(); } catch (error) { results.push(`FAIL ${suite.name} threw: ${error && error.stack || error}`); }
     }
     const failed = results.filter((line) => line.startsWith('FAIL')).length;

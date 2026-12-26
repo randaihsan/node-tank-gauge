@@ -52,9 +52,12 @@ Or straight from a CDN, no build step:
 
 | Environment | Import | Notes |
 | --- | --- | --- |
-| Browser, Vue, Angular, Svelte | `node-tank-gauge` | ESM and CommonJS |
+| Browser | `node-tank-gauge` | ESM and CommonJS |
 | `<script>` tag | `dist/tank-gauge.min.js` | global `TankGauge` |
 | React (web), Next.js | `node-tank-gauge/react` | component |
+| Vue 3, Nuxt | `node-tank-gauge/vue` | component |
+| Svelte, SvelteKit | `node-tank-gauge/svelte` | action |
+| Angular, plain HTML, any framework | `node-tank-gauge/element` | `<tank-gauge>` custom element |
 | React Native, Expo | `node-tank-gauge/react-native` | component, needs `react-native-webview` |
 | Flutter | [`tank_gauge`](https://pub.dev/packages/tank_gauge) on pub.dev | native widget |
 | Node.js / SSR | `node-tank-gauge` | safe to import; create the gauge in the browser |
@@ -165,19 +168,96 @@ If your Metro version does not read the package `exports` field (React Native ol
 
 ```vue
 <script setup>
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import TankGauge from 'node-tank-gauge';
+import { ref } from 'vue';
+import { TankGauge } from 'node-tank-gauge/vue';
 
-const props = defineProps({ value: Number });
-const el = ref(null);
-let gauge;
-
-onMounted(() => { gauge = new TankGauge(el.value, { maxCapacity: 5000, value: props.value }); });
-watch(() => props.value, (value) => gauge?.update({ value }));
-onBeforeUnmount(() => gauge?.destroy());
+const level = ref(3250);
 </script>
 
-<template><div ref="el" style="width: 300px" /></template>
+<template>
+  <TankGauge
+    style="width: 300px"
+    title="Tank 01"
+    product="Diesel"
+    :max-capacity="5000"
+    :value="level"
+    status="filling"
+    :hh-alarm-value="4750"
+    @alarm-change="(alarm) => console.log('alarm', alarm)"
+  />
+</template>
+```
+
+Every option below is a prop. Events are `@update`, `@alarm`, `@alarm-change`, `@full`, `@empty` and `@click`.
+A template ref exposes `update()`, `getState()`, `setAlarmSound()` and `instance`.
+Requires Vue 3.2 or newer. In Nuxt, wrap it in `<ClientOnly>`.
+
+### Svelte
+
+```svelte
+<script>
+  import { tankGauge } from 'node-tank-gauge/svelte';
+
+  let level = 3250;
+</script>
+
+<div
+  style="width: 300px"
+  use:tankGauge={{ title: 'Tank 01', maxCapacity: 5000, value: level, status: 'filling' }}
+  on:alarmchange={(event) => console.log('alarm', event.detail)}
+/>
+```
+
+The action updates the gauge whenever its parameter changes and removes it with the element.
+Events `update`, `alarm`, `alarmchange`, `full` and `empty` are dispatched on the element, with the payload in `event.detail`.
+It is plain JavaScript, so it works with Svelte 3, 4 and 5 and is safe in SvelteKit.
+
+### Web Component (Angular and plain HTML)
+
+```html
+<script type="module">
+  import 'node-tank-gauge/element';
+</script>
+
+<tank-gauge
+  style="width: 300px"
+  title="Tank 01"
+  max-capacity="5000"
+  value="3250"
+  status="filling"
+  show-level-value
+></tank-gauge>
+```
+
+Every option is available as a kebab-case attribute and as a camelCase property (`element.value = 3400`).
+Boolean attributes are on when present and off with `="false"`. Arrays such as `extraData` and `history` are best set as properties.
+Events `update`, `alarm`, `alarmchange`, `full` and `empty` bubble from the element, with the payload in `event.detail`.
+Without a bundler, load `dist/tank-gauge-element.min.js` with a `<script>` tag instead.
+
+In Angular, import the element once and allow custom elements in the component:
+
+```ts
+import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import 'node-tank-gauge/element';
+
+@Component({
+  selector: 'app-tank',
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: `
+    <tank-gauge
+      style="width: 300px"
+      title="Tank 01"
+      [maxCapacity]="5000"
+      [value]="level"
+      (alarmchange)="onAlarm($event.detail)"
+    ></tank-gauge>
+  `,
+})
+export class TankComponent {
+  level = 3250;
+  onAlarm(alarm: unknown) { console.log(alarm); }
+}
 ```
 
 ## API

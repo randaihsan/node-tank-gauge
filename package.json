@@ -1,7 +1,7 @@
 {
   "name": "node-tank-gauge",
-  "version": "1.0.0",
-  "description": "Animated tank level gauge for industrial dashboards, SCADA and IoT monitoring. Vanilla JS with React and React Native components, zero dependencies.",
+  "version": "1.1.0",
+  "description": "Animated tank level gauge for industrial dashboards, SCADA and IoT monitoring. Vanilla JS, Web Component, React, Vue, Svelte and React Native, zero dependencies.",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -19,6 +19,21 @@
       "import": "./dist/react.js",
       "require": "./dist/react.cjs"
     },
+    "./vue": {
+      "types": "./types/vue.d.ts",
+      "import": "./dist/vue.js",
+      "require": "./dist/vue.cjs"
+    },
+    "./svelte": {
+      "types": "./types/svelte.d.ts",
+      "import": "./dist/svelte.js",
+      "require": "./dist/svelte.cjs"
+    },
+    "./element": {
+      "types": "./types/element.d.ts",
+      "import": "./dist/element.js",
+      "require": "./dist/element.cjs"
+    },
     "./react-native": {
       "types": "./types/react-native.d.ts",
       "import": "./dist/react-native.js",
@@ -26,6 +41,7 @@
     },
     "./tank-gauge.css": "./dist/tank-gauge.css",
     "./tank-gauge.min.js": "./dist/tank-gauge.min.js",
+    "./tank-gauge-element.min.js": "./dist/tank-gauge-element.min.js",
     "./package.json": "./package.json"
   },
   "files": [
@@ -33,12 +49,23 @@
     "types",
     "react.js",
     "react.d.ts",
+    "vue.js",
+    "vue.d.ts",
+    "svelte.js",
+    "svelte.d.ts",
+    "element.js",
+    "element.d.ts",
     "react-native.js",
     "react-native.d.ts",
     "CHANGELOG.md",
     "LICENSE"
   ],
-  "sideEffects": false,
+  "sideEffects": [
+    "./dist/element.js",
+    "./dist/element.cjs",
+    "./dist/tank-gauge-element.min.js",
+    "./element.js"
+  ],
   "scripts": {
     "assets": "node scripts/optimize-assets.mjs",
     "build": "node scripts/build.mjs",
@@ -66,6 +93,12 @@
     "monitoring",
     "react",
     "react-native",
+    "vue",
+    "vue3",
+    "svelte",
+    "angular",
+    "web-component",
+    "custom-element",
     "vanilla-js"
   ],
   "author": "Randa Ihsan",
@@ -76,11 +109,15 @@
   "homepage": "https://github.com/randaihsan/node-tank-gauge#readme",
   "peerDependencies": {
     "react": ">=17",
+    "vue": ">=3.2",
     "react-native": ">=0.64",
     "react-native-webview": ">=11"
   },
   "peerDependenciesMeta": {
     "react": {
+      "optional": true
+    },
+    "vue": {
       "optional": true
     },
     "react-native": {
@@ -94,7 +131,8 @@
     "esbuild": "^0.28.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "sharp": "^0.35.6"
+    "sharp": "^0.35.6",
+    "vue": "^3.5.48"
   },
   "engines": {
     "node": ">=14"

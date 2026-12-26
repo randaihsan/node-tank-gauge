@@ -26,7 +26,7 @@ await build({
     bundle: true,
     format: 'iife',
     logLevel: 'warning',
-    define: { 'process.env.NODE_ENV': '"development"' },
+    define: { 'process.env.NODE_ENV': '"development"', __VUE_OPTIONS_API__: 'true', __VUE_PROD_DEVTOOLS__: 'false', __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'false' },
     alias: { 'react-native-webview': path.join(root, 'test', 'browser', 'webview-stub.js') },
 });
 writeFileSync(path.join(work, 'index.html'), '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><script src="bundle.js"></script></body></html>');
