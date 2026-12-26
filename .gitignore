@@ -1,0 +1,14 @@
+node_modules/
+dist/
+_archive/
+*.log
+*.tgz
+.DS_Store
+
+# Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+pubspec.lock
+!flutter/tank_gauge/example/pubspec.lock

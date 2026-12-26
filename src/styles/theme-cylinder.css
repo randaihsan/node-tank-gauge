@@ -1,0 +1,14 @@
+.theme-cylinder .tank-body { border-radius: 0 0 50% 50% / 0 0 12px 12px; border: 2px solid var(--border-color); border-top-color: transparent; box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.02); }
+.theme-cylinder .liquid-mask { border-radius: 0 0 50% 50% / 0 0 10px 10px; }
+.theme-cylinder .tank-body::before { content: ''; position: absolute; top: -12px; left: -2px; right: -2px; height: 24px; border-radius: 50%; border: 2px solid var(--border-color); box-sizing: border-box; background: var(--bg-card); z-index: 10; transition: background 0.3s; }
+.theme-cylinder .liquid { position: absolute; bottom: 0; left: -1px; right: 0px; width: calc(100% + 3px); height: calc(var(--fill-pct) + 2px); background-color: var(--c-main); transition: height 1s cubic-bezier(0.2, 0.8, 0.2, 1); transform-origin: bottom center; }
+.theme-cylinder .liquid-surface { content: ''; position: absolute; bottom: calc(var(--fill-pct) - 11px); left: -0.0px; right: -0.0px; width: calc(100% + 0.1px); height: 27px; border-radius: 50%; background-color: var(--c-main); filter: brightness(1.12); transition: bottom 1s cubic-bezier(0.2, 0.8, 0.2, 1); z-index: 4; }
+.theme-cylinder.has-wave .liquid-surface { animation: sloshSurfaceCyl var(--wave-duration) infinite ease-in-out alternate; }
+.theme-cylinder.has-wave .liquid { animation: sloshBodyCyl var(--wave-duration) infinite ease-in-out alternate; transform-origin: bottom center; box-shadow: 0 -0.7px 0 var(--c-main); }
+.theme-cylinder .liquid::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 24px; background-color: var(--c-main); transform: translateY(-12px); border-radius: 50%; z-index: 3; }
+.theme-cylinder .tank-foundation { position: absolute; width: calc(100% + 24px); height: 36px; bottom: -18px; left: 50%; transform: translateX(-50%); border-radius: 50%; background: var(--bg-extra); border: 2px solid var(--border-color); box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15), inset 0 4px 6px rgba(0,0,0,0.05); z-index: -1; }
+.theme-cylinder .tank-body::after { content: ''; position: absolute; width: calc(100% + 24px); height: 36px; bottom: -18px; left: 50%; transform: translateX(-50%); border-radius: 50%; border-bottom: 5px solid var(--border-color); z-index: 20; clip-path: polygon(0 50%, 100% 50%, 100% 110%, 0 110%); pointer-events: none; opacity: 0.8; box-shadow: inset 0 -4px 6px -4px rgba(0,0,0,0.2); }
+
+@keyframes sloshBodyCyl { 0% { transform: skewY(-1.2deg); } 100% { transform: skewY(1.2deg); } }
+@keyframes sloshSurfaceCyl { 0% { transform: rotateZ(-1.2deg) translateY(0.5px); } 100% { transform: rotateZ(1.2deg) translateY(-0.5px); } }
+.theme-cylinder .tank-core-wrapper { margin-top: 18px; }

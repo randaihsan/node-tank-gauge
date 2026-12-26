@@ -1,0 +1,47 @@
+name: tank_gauge
+description: >-
+  Animated tank level gauge widget for dashboards, SCADA and IoT apps. 2D,
+  cylinder and industrial themes with alarms, status, pipes and trend line.
+version: 1.0.0
+repository: https://github.com/randaihsan/node-tank-gauge/tree/main/flutter/tank_gauge
+issue_tracker: https://github.com/randaihsan/node-tank-gauge/issues
+
+topics:
+  - gauge
+  - tank
+  - widget
+  - dashboard
+  - iot
+
+screenshots:
+  - description: Industrial theme with roof, base, stairs and level ruler.
+    path: screenshots/theme_industrial.png
+  - description: Cylinder theme.
+    path: screenshots/theme_cylinder.png
+  - description: Flat 2D theme with animated wave.
+    path: screenshots/theme_2d.png
+  - description: Industrial theme in dark mode.
+    path: screenshots/industrial_dark.png
+  - description: Filling, discharging, alarm, out of service and restricted states.
+    path: screenshots/states.png
+  - description: Ruler positions, pipes, extra information grid and sparkline.
+    path: screenshots/layout_options.png
+
+environment:
+  sdk: ^3.8.0
+  flutter: ">=3.32.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  assets:
+    - assets/roof.webp
+    - assets/base.webp
+    - assets/stairs.webp

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>node-tank-gauge screenshot scene</title>
+<style>
+    html, body { margin: 0; }
+    html { background: #f1f5f9; }
+    html.dark { background: #020617; }
+    .scene { display: inline-flex; align-items: flex-end; gap: 28px; padding: 32px; }
+    .cell { width: 300px; display: flex; }
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<script src="../dist/tank-gauge.min.js"></script>
+<script src="./shots.js"></script>
+<script>
+    var name = new URLSearchParams(location.search).get('shot') || 'theme-industrial';
+    if (TANK_SCENES[name].dark) document.documentElement.classList.add('dark');
+    renderTankScene(name, document.getElementById('scene'));
+</script>
+</body>
+</html>

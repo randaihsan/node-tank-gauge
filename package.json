@@ -1,0 +1,102 @@
+{
+  "name": "node-tank-gauge",
+  "version": "1.0.0",
+  "description": "Animated tank level gauge for industrial dashboards, SCADA and IoT monitoring. Vanilla JS with React and React Native components, zero dependencies.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./types/index.d.ts",
+  "unpkg": "./dist/tank-gauge.min.js",
+  "jsdelivr": "./dist/tank-gauge.min.js",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./react": {
+      "types": "./types/react.d.ts",
+      "import": "./dist/react.js",
+      "require": "./dist/react.cjs"
+    },
+    "./react-native": {
+      "types": "./types/react-native.d.ts",
+      "import": "./dist/react-native.js",
+      "require": "./dist/react-native.cjs"
+    },
+    "./tank-gauge.css": "./dist/tank-gauge.css",
+    "./tank-gauge.min.js": "./dist/tank-gauge.min.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "types",
+    "react.js",
+    "react.d.ts",
+    "react-native.js",
+    "react-native.d.ts",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "assets": "node scripts/optimize-assets.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/core.test.js",
+    "test:browser": "node scripts/test-browser.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/randaihsan/node-tank-gauge.git"
+  },
+  "keywords": [
+    "tank",
+    "gauge",
+    "tank-gauge",
+    "level",
+    "level-indicator",
+    "liquid",
+    "scada",
+    "hmi",
+    "iot",
+    "industrial",
+    "dashboard",
+    "monitoring",
+    "react",
+    "react-native",
+    "vanilla-js"
+  ],
+  "author": "Randa Ihsan",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/randaihsan/node-tank-gauge/issues"
+  },
+  "homepage": "https://github.com/randaihsan/node-tank-gauge#readme",
+  "peerDependencies": {
+    "react": ">=17",
+    "react-native": ">=0.64",
+    "react-native-webview": ">=11"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-native": {
+      "optional": true
+    },
+    "react-native-webview": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6"
+  },
+  "engines": {
+    "node": ">=14"
+  }
+}

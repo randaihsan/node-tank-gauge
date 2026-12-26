@@ -1,0 +1,32 @@
+.theme-industrial .tank-body-container::before { z-index: 1 !important; }
+.theme-industrial .tank-body-container::after { z-index: 20 !important; }
+.theme-industrial .tank-core-wrapper { margin-top: 35px; }
+.theme-industrial .tank-body { width: 100%; height: 100%; box-sizing: border-box; position: relative; background: linear-gradient(to right, rgba(240, 240, 240, 0.95) 0%, rgba(198, 192, 192, 0.3) 20%, rgba(255, 255, 255, 0.9) 50%, rgba(198, 194, 194, 0.3) 80%, rgba(240, 240, 240, 0.95) 100%); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); border-left: 2px solid rgba(255, 255, 255, 0.8); border-right: 2px solid rgba(255, 255, 255, 0.8); border-radius: 0 0 50% 50% / 0 0 10px 10px; box-shadow: inset 10px 0 20px rgba(0,0,0,0.1), inset -10px 0 20px rgba(0,0,0,0.1); z-index: 5 !important; }
+
+.theme-industrial.is-dark-mode .tank-body { background: linear-gradient(to right, rgba(15, 23, 42, 0.8) 0%, rgba(51, 65, 85, 0.3) 20%, rgba(148, 163, 184, 0.4) 50%, rgba(51, 65, 85, 0.3) 80%, rgba(15, 23, 42, 0.8) 100%); border-left: 2px solid rgba(148, 163, 184, 0.3); border-right: 2px solid rgba(148, 163, 184, 0.3); box-shadow: inset 10px 0 20px rgba(0,0,0,0.4), inset -10px 0 20px rgba(0,0,0,0.4); }
+.theme-industrial .tank-body::before { content: ''; position: absolute; top: -28px; left: -2%; right: -2%; height: 45px; background-image: var(--tank-img-roof); background-size: 100% 100%; background-position: center; z-index: 20; }
+
+.theme-industrial .tank-body::after { content: ''; position: absolute; bottom: -25px; left: -24%; right: -24%; height: 80px; background-image: var(--tank-img-base); background-size: 100% 100%; background-position: center; z-index: 1; }
+
+.theme-industrial .liquid-mask { position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden; border-radius: 0 0 50% 50% / 0 0 12px 12px; z-index: 10; }
+.theme-industrial .liquid { position: absolute; bottom: 0; left: -2px; right: -2px; width: calc(100% + 4px); height: calc(var(--fill-pct) + 4px); background-color: var(--c-main); background-image: linear-gradient(to right, rgba(0,0,0,0.3) 0%, rgba(255,255,255,0.4) 50%, rgba(0,0,0,0.3) 100%); transition: height 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+.theme-industrial.is-dark-mode .liquid { background-image: linear-gradient(to right, rgba(0,0,0,0.6) 0%, rgba(255,255,255,0.2) 50%, rgba(0,0,0,0.6) 100%); }
+
+.theme-industrial .liquid-surface { position: absolute; height: 38px; bottom: calc(var(--fill-pct) - 15px); left: -0.0px; right: -0.1px; width: calc(100% + 0.1px); border-radius: 50%; background-color: var(--c-main); background-image: linear-gradient(to right, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0.1) 100%); box-shadow: inset 0 -3px 8px rgba(0,0,0,0.2), inset 0 3px 8px rgba(255,255,255,0.4); z-index: 11; transition: bottom 1s cubic-bezier(0.2, 0.8, 0.2, 1), height 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.theme-industrial.is-low-level .liquid-surface { height: 25px; bottom: calc(var(--fill-pct) - 9px); }
+.theme-industrial.is-dark-mode .liquid-surface { background-image: linear-gradient(to right, rgba(0,0,0,0.3) 0%, rgba(255,255,255,0.4) 50%, rgba(0,0,0,0.3) 100%); box-shadow: inset 0 -4px 10px rgba(0,0,0,0.6), inset 0 3px 8px rgba(255,255,255,0.2); }
+
+.theme-industrial .tank-body-container::after { content: ''; position: absolute; width: 110%; height: 100%; top: -0.5px; right: -5.8%; background-image: var(--tank-img-stairs); background-size: 100% 100%; background-repeat: no-repeat; background-position: center; z-index: 25; pointer-events: none; transition: opacity 0.3s; }
+
+.is-flat-surface.theme-industrial .liquid-surface { background-image: none !important; box-shadow: none !important; filter: brightness(1.15); }
+
+.theme-industrial.is-dark-mode .tank-body-container::after { right: -6.8%; }
+
+.no-stairs .tank-body-container::after { display: none !important; }
+.theme-industrial.has-wave .liquid { animation: sloshBodyInd var(--wave-duration) infinite ease-in-out alternate; transform-origin: bottom center; }
+.theme-industrial.has-wave .liquid-surface { animation: sloshSurfaceInd var(--wave-duration) infinite ease-in-out alternate; }
+
+
+@keyframes sloshBodyInd { 0% { transform: skewY(-1.2deg); } 100% { transform: skewY(1.2deg); } }
+@keyframes sloshSurfaceInd { 0% { transform: rotateZ(-1.2deg) translateY(0.5px); } 100% { transform: rotateZ(1.2deg) translateY(-0.5px); } }
